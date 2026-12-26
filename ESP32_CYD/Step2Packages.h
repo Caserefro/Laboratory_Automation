@@ -23,7 +23,7 @@ void Step2Package_OP_OPEN_CLOSE(JsonDocument &JsonPackagetoSend, String &Package
   encryptStringCBC(PackageBuffer, key, PackagetoSend);  // Encrypts Package for sending.
 }
 
-void Step2Package_OP_E_DEVICE_SYNC(JsonDocument &JsonPackagetoSend, String &PackagetoSend, int Operation, int ID_DEVICE, String& DEVICE_TYPE) {  //Client used for request that dont add any special parameters.
+static void Step2Package_OP_E_DEVICE_SYNC(JsonDocument &JsonPackagetoSend, String &PackagetoSend, int Operation, int ID_DEVICE, String& DEVICE_TYPE) {  //Client used for request that dont add any special parameters.
   JsonPackagetoSend["Operation"] = Operation;
   JsonPackagetoSend["ID"] = ID_DEVICE;
   JsonPackagetoSend["IP"] = WiFi.localIP();

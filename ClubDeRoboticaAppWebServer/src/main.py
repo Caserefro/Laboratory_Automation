@@ -22,10 +22,10 @@ def BeginCommunicationS1():
         print(JsonDataReceived)
         SecondNonce = base64.b64encode(get_random_bytes(16)).decode('utf-8')
         if len(active_Nonces) < 10:
-            active_Nonces.Webserverend(SecondNonce)
+            active_Nonces.append(SecondNonce)
         else:
             active_Nonces.clear()
-            active_Nonces.Webserverend(SecondNonce)
+            active_Nonces.append(SecondNonce)
         PackagetoSend = {'EncryptedFirstNonce': enc.encrypt(JsonDataReceived['FirstNonce'], credentials.key),
                          'SecondNonce': SecondNonce}
         print(PackagetoSend)

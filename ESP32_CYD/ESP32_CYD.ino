@@ -3,6 +3,7 @@
 extern int ScrollingTextDelay; 
 void setup() {
   int num2;
+
   Serial.begin(115200);
   Serial.println("Start of program ---------------------------------------");
   vTaskDelay(100 / portTICK_PERIOD_MS);
@@ -190,7 +191,7 @@ void GraphicManagerTask(void *parameters) {
               for (int i = 0; i < Total_Layouts && !buttonPressed; i++) {
                 if (Button_Layout[i].ID == ScreenState) {
                   for (int j = 0; j < Button_Layout[i].numButtons; j++) {
-                    if (isTouchWithinButton(xTouchData.x, xTouchData.y, xTouchData.size, Button_Layout.[i]button[j])) {
+                    if (isTouchWithinButton(xTouchData.x, xTouchData.y, xTouchData.size, Button_Layout[i].button[j])) {
                       Button_Layout[i].button[j].handler();
                       buttonPressed = true;
                       xQueueReset(GT911_queue);

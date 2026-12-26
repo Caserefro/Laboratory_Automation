@@ -61,7 +61,7 @@ bool encryptStringCBC(const String &plainText, const char *key, String &OutputSt
 }
 
 bool decryptStringCBC(const String &cipherText, const char *key, String &OutputString) {
-  unsigned char IV[16];
+  unsigned char IV[16]; //
   unsigned char DecodedTextBuffer[(cipherText.length() * 3 / 4) + 8];
   memset(DecodedTextBuffer, 0, sizeof(DecodedTextBuffer));
   size_t outputLen = 0;

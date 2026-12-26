@@ -139,12 +139,12 @@ void DownTemp_btn();
 void LoadingPopup();
 void RecoverScreenState();
 
-#include "UI elements\Home_Screen.h"
-#include "UI elements\Ac_Screen.h"
-#include "UI elements\Borrowed_Screen.h"
-#include "UI elements\Icons.h"
-#include "UI elements\new_rodin.h"
-#include "UI elements\Weather_Screen.h"
+#include "UI elements/Home_Screen.h"
+#include "UI elements/Ac_Screen.h"
+#include "UI elements/Borrowed_Screen.h"
+#include "UI elements/Icons.h"
+#include "UI elements/new_rodin.h"
+#include "UI elements/Weather_Screen.h"
 
 #include "Credentials.h"
 #include "Client_Definitions.h"
