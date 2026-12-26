@@ -31,6 +31,7 @@ bool encryptStringCBC(const String &plainText, const char *key, String &OutputSt
   if (bytestopadd) {
     for (int i = ((slices)*16) - (bytestopadd); i < sizeof(plainTextBuffer); i++) {
       plainTextBuffer[i] = (unsigned char)bytestopadd;
+      
     }
   }
 
@@ -172,7 +173,7 @@ int Step2ResponseProcessing(String &ReceivedPackage, JsonDocument &JsonPackageRe
 }
 
 
-void Step2ResponsePackage(String &Package, JsonDocument &JsonPackageReceived, int operation, int &AC_command) {
+  void Step2ResponsePackage(String &Package, JsonDocument &JsonPackageReceived, int operation, int &AC_command) {
   JsonDocument JsonPackagetoSend;
   String PackageBuffer = "";
   switch (operation) {
@@ -188,7 +189,7 @@ void Step2ResponsePackage(String &Package, JsonDocument &JsonPackageReceived, in
       UpdateTimeinfo();
       OP_TIME_Handler(PackageBuffer);
       break;
-    case OP_STATIONS_STATE:
+    case OP_STATIONS_STATE: 
       OP_STATIONS_STATE_Handler(PackageBuffer);
       break;
     case OP_WEATHER:
@@ -276,10 +277,8 @@ void Step2Handle() {
       server.send(200, "plain", Package);
       if (operation == OP_AC) {
         Serial.println(AC_command);
-        //function that send message trough BLE.
       }
       if (operation == OP_OPEN_CLOSE) {
-        //OPEN da goddammed door.
       }
     }
   } else {
